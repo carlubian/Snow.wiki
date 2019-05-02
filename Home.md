@@ -3,6 +3,6 @@
 
 ## Getting started
 * [Prepare a project to use Snow](https://github.com/carlubian/Snow/wiki/1--Project-setup)
-* Create components
+* [Create components](https://github.com/carlubian/Snow/wiki/2--Create-components)
 * Inject components
 * Advanced features
