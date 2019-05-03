@@ -17,7 +17,7 @@ class Program : ISnowRunnable
     }
 }
 ```
-The field or property will be filled by Snow before the rest of the code executes, and, as such, can be used at any point in the class. They can even be marked as readonly for immutability purposes.
+The fields or properties will be filled by Snow before the rest of the code executes, and, as such, can be used at any point in the class. They can even be marked as readonly for immutability purposes.
 
 Note that autowired fields or properties will never throw a NullReferenceException. If the component is missing or cannot be injected, Snow will throw a different exception during initialization. In this case, no user code will be executed.
 
