@@ -13,15 +13,7 @@ internal class CalculatorService
 ```
 Note that components will always be injected as instances, so static methods are not needed. Snow will handle the initialization of all components calling the default constructor.
 
-If a component requires initialization, it can be achieved in two ways:
-* Implement a public parameterless constructor
-```cs
-public ComponentName()
-{
-    // Initialization logic
-}
-```
-* Use a static factory method marked as CreateInstanceAttribute
+Component initialization is normally achieved through the default constructor. If a component requires special initialization logic, you can use a static factory method marked as CreateInstanceAttribute
 ```cs
 [CreateInstance]
 internal static Initialize()
@@ -29,4 +21,4 @@ internal static Initialize()
     // Initialization logic
 }
 ```
-Note that, in any case, initialization methods cannot take parameters as input.
+Should a component need other components to be initialized, you will need to implement an Autowired Constructor. See the 'Inject components' page for information about this process.
