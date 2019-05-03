@@ -64,11 +64,11 @@ Now, Snow will create a fresh instance on each Autowired occurrence. In the prev
 
 ## Nested components
 An injectable component can use dependency components itself. Snow follows this logic when setting up an app:
-1. Create a new instance of each class marked with ComponentAttribute.
-2. Find each AutowiredAttribute found within component classes, and fill them with the previously created instances.
+1. Create a new instance of each class marked with ComponentAttribute. If the component has an Autowired Constructor, look for or instantiate its dependencies in a deep-first pattern.
+2. Find each AutowiredAttribute found within all component classes, and fill them with the previously created instances.
 3. When dealing with RequestScope components, steps 1 and 2 are performed each time the component is injected.
 ```cs
-[Component]
+[Service]
 internal class StatusService
 {
     [Autowired]
