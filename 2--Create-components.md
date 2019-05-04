@@ -22,3 +22,48 @@ internal static Initialize()
 }
 ```
 Should a component need other components to be initialized, you will need to implement an Autowired Constructor. See the 'Inject components' page for information about this process.
+
+### Use an interface to refer to a specific component
+Most other IOC containers allow dependencies to be injected as an interface. Snow does this in the form of Type Aliases.
+
+To use a Type Alias, the desired component should extend an interface that makes sense for it, like:
+```cs
+interface IDateService
+{
+    string TodayAsString();
+}
+
+[Service]
+class DateService : IDateService
+{
+    public string TodayAsString() => DateTime.Now.ToShortDateString();
+}
+```
+Then, add the TypeAliasAttribute to the component, to let Snow know that this interface can be used to refer to it:
+```cs
+[Service]
+[TypeAlias(typeof(IDateService))]
+class DateService : IDateService
+{
+    public string TodayAsString() => DateTime.Now.ToShortDateString();
+}
+```
+Now, Snow will keep track of both aliases for this component (IDateService and DateService), and both can be used when injecting it as a dependency:
+```cs
+[Component]
+class LogComponent
+{
+    private IDateService dateService;
+
+    [AutowireConstructor]
+    public LogComponent(IDateService dateService)
+    {
+        this.dateService = dateService;
+    }
+}
+}
+```
+Keep in mind the behavior of Type Aliases:
+* An interface type should only have one component implementation. If Snow encounters multiple components aliasing a single interface, the resulting behavior is not defined. (It can either throw an exception or replace the previously registered alias)
+* However, a component can have multiple interfaces as aliases.
+* All type aliases of a component must be supertypes or interfaces extended by said component. If a component tries to use an incompatible type as an alias, Snow will throw an exception when initializing it.
